@@ -8,6 +8,8 @@ All notable changes to Whats360 Order Alerts for Zoho CRM.
 - Verified end to end on a live deal: the workflow rule calls the function, the function calls the Whats360 API, and the deal shows the result.
 - Submitted to the Zoho Marketplace for review.
 
+Known limit: the Whats360 Alert Status field holds 255 characters. The extension writes a short status (`WhatsApp sent to <number>`). Any longer status text must be trimmed before it is written, or the field rejects it while the rule still reports success.
+
 ## 6.0 - 2026-12-16
 
 - Diagnostics build used to capture the API response during testing.
@@ -18,7 +20,7 @@ All notable changes to Whats360 Order Alerts for Zoho CRM.
 
 ## 4.0 - 2026-12-16
 
-- The status is written to the extension field using its full API name, `whats360alerts__Whats360_Alert_Status`.
+- The status is written to the extension field using its full API name, \`whats360alerts__Whats360_Alert_Status\`.
 
 ## 3.0 - 2026-12-16
 
