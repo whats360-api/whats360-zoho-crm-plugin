@@ -9,35 +9,50 @@ Record of what was published, where, and what is still open. No secret values ar
 | Platform | Zoho Marketplace, US data center |
 | Vendor account | info@whats360.live |
 | Developer portal | portal265009572 |
-| Extension plugin id | 4612630000000320005 |
-| Namespace | whats360orderalerts |
+| Extension name | Whats360 Order Alerts |
+| Extension plugin id | 4612630000000322001 |
+| Namespace | whats360alerts |
 | Service | Zoho CRM |
 | Test organization | org951612142 (crm.zoho.com) |
-| Developer console | https://platform.zoho.com/portal/portal265009572/editAction.do?pluginId=4612630000000320005&tab=pluginPublishPage |
+| Developer console | https://platform.zoho.com/portal/portal265009572/editAction.do?pluginId=4612630000000322001&tab=pluginPublishPage |
 
 ### Published versions
 
 | Version | Date (EET) | Status | Notes |
 | --- | --- | --- | --- |
-| 3.0 | 16 Dec 2026, 19:32 | Private | API token editable from Extension Settings, Whats360 Alert Status field on Deals |
-| 2.0 | 15 Dec 2026, 19:20 | Deprecated | Added the status field and the settings |
-| 1.0 | 15 Dec 2026, 19:08 | Deprecated | Initial release |
+| 7.0 | 16 Dec 2026, 10:29 | Private, submitted for review | Phone cleanup fixed, delivery status written back to the deal, verified on a live deal |
+| 6.0 | 16 Dec 2026, 10:25 | Deprecated | Diagnostics build |
+| 5.0 | 16 Dec 2026, 10:17 | Deprecated | Map literal for the update call |
+| 4.0 | 16 Dec 2026, 10:11 | Deprecated | Namespaced field API name |
+| 3.0 | 16 Dec 2026, 09:51 | Deprecated | Adds the Deals field component |
+| 2.0 | 16 Dec 2026, 09:41 | Deprecated | Regex fix in the phone cleanup |
+| 1.0 | 16 Dec 2026, 09:15 | Deprecated | First private release |
 
-Install URL (private, version 3.0): https://crm.zoho.com/market/installPrivatePlugin.do?portalName=portal265009572&nameSpace=whats360orderalerts&versionIndex=4612630000000321005
+Install URL (private, version 7.0): https://crm.zoho.com/market/installPrivatePlugin.do?portalName=portal265009572&nameSpace=whats360alerts&versionIndex=4612630000000323013
 
-### Open item: version 4.0 could not be published
+### What was verified
 
-The publish action in the developer console returns: "Your extension cannot be published as it doesn't include any components or customizations." The extension still lists its custom field on Deals and its custom properties, so the message does not match the visible state.
+A Deal created in the test organization runs the workflow rule **Whats360 Order Alert**, which calls the Deluge function, which calls `GET https://whats360.live/api/v1/send-text` and writes the result to the Deal field **Whats360 Alert Status**. Live result on deal "Whats360 Alert Final Proof": `WhatsApp sent to 201030741766`.
 
-The developer console pages under Automate (Workflow, Functions, Webhooks) embed the developer sandbox at plugin-whats360orderalerts.zohosandbox.com. After the sandbox restarted twice on 16 Dec 2026 (around 06:10 and 06:15 EET), that embedded frame fails with "refused to connect", so the Deluge function cannot be opened from the console to edit the draft.
+### Marketplace submission
 
-Consequence: the corrected function code exists only in the developer sandbox copy, not in the publishable draft. Marketplace submission is on hold until publishing works.
+Version 7.0 was submitted for Marketplace review on 16 Dec 2026. Zoho confirmed on screen: "Extension submitted for Marketplace Review". Review feedback arrives by email to info@whats360.live.
+
+### Components
+
+| Component | Name | Notes |
+| --- | --- | --- |
+| CRM variable | whats360alerts__Token | Admin editable in Extension Settings, single line, read and write |
+| CRM variable | whats360alerts__Instance_ID | Admin editable in Extension Settings, single line, read and write |
+| Field (Deals) | whats360alerts__Whats360_Alert_Status | Single line, 255 characters, holds the last delivery result |
+| Workflow rule | Whats360 Order Alert | Deals, on create, all deals, instant action |
+| Function | whats360_send_order_alert2 | Reads the settings, calls the Whats360 API, writes the status |
 
 ### Secrets map
 
 | Secret | Where it lives | Notes |
 | --- | --- | --- |
-| Whats360 API token | Zoho extension setting Whats360_API_Token, entered by each admin | Never stored in this repository, never in the extension code |
-| Whats360 instance id | Zoho extension setting Whats360_Instance_ID | Not a secret, but configured per organization |
+| Whats360 API token | Zoho extension setting Token, entered by each admin | Never stored in this repository, never in the extension code |
+| Whats360 instance id | Zoho extension setting Instance ID | Not a secret, but configured per organization |
 | Zoho account password | Vault entry "Zoho Developer - Whats360" | Never written to any file |
 | GitHub credentials | Vault entries for whats360-api | Never written to any file |
