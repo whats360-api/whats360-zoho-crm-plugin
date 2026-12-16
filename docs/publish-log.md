@@ -10,7 +10,7 @@ Record of what was published, where, and what is still open. No secret values ar
 | Vendor account | info@whats360.live |
 | Developer portal | Partner Console (vendor account info@whats360.live) |
 | Extension name | Whats360 Order Alerts |
-| Extension plugin id | 4612630000000322001 |
+| Extension plugin id | Kept in the developer console, not published |
 | Namespace | whats360alerts |
 | Service | Zoho CRM |
 | Test organization | Zoho CRM test org (id kept in the developer console, not published) |
