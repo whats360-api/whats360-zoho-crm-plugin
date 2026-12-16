@@ -55,3 +55,4 @@ Nothing is sent until an admin connects their own Whats360 account: the API toke
 ## License
 
 MIT. See LICENSE.
+
