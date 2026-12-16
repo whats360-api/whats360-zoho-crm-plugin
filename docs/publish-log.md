@@ -8,13 +8,13 @@ Record of what was published, where, and what is still open. No secret values ar
 | --- | --- |
 | Platform | Zoho Marketplace, US data center |
 | Vendor account | info@whats360.live |
-| Developer portal | portal265009572 |
+| Developer portal | Partner Console (vendor account info@whats360.live) |
 | Extension name | Whats360 Order Alerts |
 | Extension plugin id | 4612630000000322001 |
 | Namespace | whats360alerts |
 | Service | Zoho CRM |
-| Test organization | org951612142 (crm.zoho.com) |
-| Developer console | https://platform.zoho.com/portal/portal265009572/editAction.do?pluginId=4612630000000322001&tab=pluginPublishPage |
+| Test organization | Zoho CRM test org (id kept in the developer console, not published) |
+| Developer console | Zoho Developer Console, extension publish page (link kept private) |
 
 ### Published versions
 
@@ -28,11 +28,11 @@ Record of what was published, where, and what is still open. No secret values ar
 | 2.0 | 16 Dec 2026, 09:41 | Deprecated | Regex fix in the phone cleanup |
 | 1.0 | 16 Dec 2026, 09:15 | Deprecated | First private release |
 
-Install URL (private, version 7.0): https://crm.zoho.com/market/installPrivatePlugin.do?portalName=portal265009572&nameSpace=whats360alerts&versionIndex=4612630000000323013
+Install URL (private, version 7.0): kept in the developer console, not published (it names the vendor portal and the version index).
 
 ### What was verified
 
-A Deal created in the test organization runs the workflow rule **Whats360 Order Alert**, which calls the Deluge function, which calls `GET https://whats360.live/api/v1/send-text` and writes the result to the Deal field **Whats360 Alert Status**. Live result on deal "Whats360 Alert Final Proof": `WhatsApp sent to 201030741766`.
+A Deal created in the test organization runs the workflow rule **Whats360 Order Alert**, which calls the Deluge function, which calls \`GET https://whats360.live/api/v1/send-text\` and writes the result to the Deal field **Whats360 Alert Status**. Live result on deal "Whats360 Alert Final Proof": \`WhatsApp sent to 201030741766\`.
 
 ### Marketplace submission
 
@@ -56,3 +56,4 @@ Version 7.0 was submitted for Marketplace review on 16 Dec 2026. Zoho confirmed 
 | Whats360 instance id | Zoho extension setting Instance ID | Not a secret, but configured per organization |
 | Zoho account password | Vault entry "Zoho Developer - Whats360" | Never written to any file |
 | GitHub credentials | Vault entries for whats360-api | Never written to any file |
+
