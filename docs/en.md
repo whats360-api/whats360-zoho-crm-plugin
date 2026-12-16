@@ -14,7 +14,7 @@ You need:
 
 1. Open https://whats360.live/user/developers
 2. Copy the value under Access Token. It is a long string of letters and numbers.
-3. Copy the instance ID shown on the same page, for example \`whats360user\`.
+3. Copy the instance ID shown on the same page, for example `whats360user`.
 
 Keep the token private. Do not paste it into an email, a chat, or a public repository.
 
@@ -38,14 +38,14 @@ The token is stored in the extension settings of your organization. It is never 
 The alert is sent to the phone number of the account linked to the Deal.
 
 1. Open Accounts and pick the account you use for orders.
-2. Set Phone to the number in international format, for example \`+201030741766\`.
+2. Set Phone to the number in international format, for example `+201030741766`.
 3. Save.
 
 ## Step 5: Test it
 
 1. Create a Deal for that account, for example "Test order" with any amount.
 2. Save the Deal.
-3. Open the Deal. The field **Whats360 Alert Status** shows the result, for example \`WhatsApp sent to 201030741766\`.
+3. Open the Deal. The field **Whats360 Alert Status** shows the result, for example `WhatsApp sent to 201030741766`.
 4. Check the phone: the WhatsApp message arrives from your connected Whats360 instance.
 
 If the field says "No WhatsApp number found", the linked account has no phone number yet.
@@ -62,4 +62,5 @@ If the field says "No WhatsApp number found", the linked account has no phone nu
 ## Support
 
 Email info@whats360.live and include the Deal record ID and the text shown in Whats360 Alert Status.
+
 
