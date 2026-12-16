@@ -32,7 +32,7 @@ Install URL (private, version 7.0): kept in the developer console, not published
 
 ### What was verified
 
-A Deal created in the test organization runs the workflow rule **Whats360 Order Alert**, which calls the Deluge function, which calls \`GET https://whats360.live/api/v1/send-text\` and writes the result to the Deal field **Whats360 Alert Status**. Live result on deal "Whats360 Alert Final Proof": \`WhatsApp sent to 201030741766\`.
+A Deal created in the test organization runs the workflow rule **Whats360 Order Alert**, which calls the Deluge function, which calls `GET https://whats360.live/api/v1/send-text` and writes the result to the Deal field **Whats360 Alert Status**. Live result on deal "Whats360 Alert Final Proof": `WhatsApp sent to 201030741766`.
 
 ### Marketplace submission
 
@@ -56,4 +56,5 @@ Version 7.0 was submitted for Marketplace review on 16 Dec 2026. Zoho confirmed 
 | Whats360 instance id | Zoho extension setting Instance ID | Not a secret, but configured per organization |
 | Zoho account password | Vault entry "Zoho Developer - Whats360" | Never written to any file |
 | GitHub credentials | Vault entries for whats360-api | Never written to any file |
+
 
