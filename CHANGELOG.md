@@ -2,16 +2,32 @@
 
 All notable changes to Whats360 Order Alerts for Zoho CRM.
 
-## 3.0 - 2026-12-15
+## 7.0 - 2026-12-16
 
-- The API Token and Instance ID are now editable from Extension Settings, so every admin connects their own Whats360 account.
-- Adds the Whats360 Alert Status field on Deals.
+- Delivery status now lands on the deal. The status text fits the field limit, so the write-back no longer fails.
+- Verified end to end on a live deal: the workflow rule calls the function, the function calls the Whats360 API, and the deal shows the result.
+- Submitted to the Zoho Marketplace for review.
 
-## 2.0 - 2026-12-15
+## 6.0 - 2026-12-16
 
-- Adds the Whats360 Alert Status field on Deals so each record shows the result returned by the Whats360 API.
-- Exposes the API Token and Instance ID settings for the admin.
+- Diagnostics build used to capture the API response during testing.
 
-## 1.0 - 2026-12-15
+## 5.0 - 2026-12-16
 
-- Initial release: sends a WhatsApp order alert through Whats360 when a Deal is created in Zoho CRM.
+- The update call now uses a map literal.
+
+## 4.0 - 2026-12-16
+
+- The status is written to the extension field using its full API name, `whats360alerts__Whats360_Alert_Status`.
+
+## 3.0 - 2026-12-16
+
+- Adds the Whats360 Alert Status field on Deals as an extension component, so the extension owns the field it writes.
+
+## 2.0 - 2026-12-16
+
+- Fixes the phone number cleanup: the Deluge replaceAll call takes a regular expression, so the previous pattern failed.
+
+## 1.0 - 2026-12-16
+
+- First private release: sends a WhatsApp order alert through Whats360 when a Deal is created in Zoho CRM, with the API token and instance ID configured in Extension Settings.
