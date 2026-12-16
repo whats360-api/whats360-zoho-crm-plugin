@@ -31,3 +31,4 @@ All notable changes to Whats360 Order Alerts for Zoho CRM.
 ## 1.0 - 2026-12-16
 
 - First private release: sends a WhatsApp order alert through Whats360 when a Deal is created in Zoho CRM, with the API token and instance ID configured in Extension Settings.
+
