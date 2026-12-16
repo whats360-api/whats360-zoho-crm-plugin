@@ -1,0 +1,40 @@
+{
+  "export": "Whats360 Order Alerts - Zoho CRM extension components",
+  "version": "7.0",
+  "namespace": "whats360alerts",
+  "note": "Component names and shapes only. No tokens, no account identifiers, no record ids.",
+  "variables": [
+    { "api_name": "whats360alerts__Token", "data_type": "single line", "admin_editable": true, "value": "{{configured per organization}}" },
+    { "api_name": "whats360alerts__Instance_ID", "data_type": "single line", "admin_editable": true, "value": "{{configured per organization}}" }
+  ],
+  "fields": [
+    {
+      "module": "Deals",
+      "api_name": "whats360alerts__Whats360_Alert_Status",
+      "label": "Whats360 Alert Status",
+      "data_type": "single line",
+      "max_length": 255,
+      "description": "Last WhatsApp delivery result written by the extension"
+    }
+  ],
+  "workflow_rules": [
+    {
+      "name": "Whats360 Order Alert",
+      "module": "Deals",
+      "when": "record is created",
+      "condition": "all deals",
+      "instant_action": "function whats360_send_order_alert2"
+    }
+  ],
+  "functions": [
+    {
+      "name": "whats360_send_order_alert2",
+      "steps": [
+        "read the Token and Instance_ID extension settings",
+        "read the phone number of the account linked to the deal",
+        "call GET https://whats360.live/api/v1/send-text with the token, instance id and message",
+        "write a short result text to whats360alerts__Whats360_Alert_Status on the deal"
+      ]
+    }
+  ]
+}

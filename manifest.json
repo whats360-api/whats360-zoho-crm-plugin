@@ -1,0 +1,31 @@
+{
+  "name": "Whats360 Order Alerts",
+  "namespace": "whats360alerts",
+  "service": "ZohoCRM",
+  "version": "7.0",
+  "description": "Sends a WhatsApp order alert through the Whats360 API when a Deal is created in Zoho CRM, and writes the delivery result back to the Deal.",
+  "vendor": {
+    "name": "Whats360",
+    "website": "https://whats360.live",
+    "support": "info@whats360.live"
+  },
+  "edition": "Professional",
+  "components": {
+    "variables": [
+      { "name": "Token", "type": "text", "admin_editable": true, "description": "Whats360 API access token, entered by each organization" },
+      { "name": "Instance_ID", "type": "text", "admin_editable": true, "description": "Whats360 instance id, entered by each organization" }
+    ],
+    "fields": [
+      { "module": "Deals", "name": "Whats360_Alert_Status", "type": "text", "max_length": 255, "description": "Last WhatsApp delivery result" }
+    ],
+    "workflow_rules": [
+      { "name": "Whats360 Order Alert", "module": "Deals", "trigger": "create", "condition": "all deals", "action": "function whats360_send_order_alert2" }
+    ],
+    "functions": [
+      { "name": "whats360_send_order_alert2", "description": "Reads the extension settings, calls the Whats360 send-text API and writes the result to the deal" }
+    ]
+  },
+  "external_api": [
+    { "method": "GET", "url": "https://whats360.live/api/v1/send-text", "purpose": "Sends the WhatsApp message" }
+  ]
+}
